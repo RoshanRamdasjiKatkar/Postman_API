@@ -1,0 +1,366 @@
+{
+	"info": {
+		"_postman_id": "1a74626f-dc1f-41ca-939f-66ddb2c4a04e",
+		"name": "PetStore",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "37774036"
+	},
+	"item": [
+		{
+			"name": "200 Create user",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"// To generate random number\r",
+							"const randomNum = Math.floor((Math.random()*100+1));\r",
+							"\r",
+							"// To generate random String\r",
+							"var randomStr = \"Roshan\"+Math.random().toString(36).substring(2);\r",
+							"\r",
+							"// Set the envoirment\r",
+							"pm.environment.set(\"id\",randomNum);\r",
+							"pm.collectionVariables.set(\"username\",randomStr);\r",
+							"pm.collectionVariables.set(\"firstName\",randomStr);\r",
+							"pm.collectionVariables.set(\"lastName\",randomStr);\r",
+							"pm.collectionVariables.set(\"email\",randomStr+\"@gmail.com\");\r",
+							"pm.collectionVariables.set(\"password\",randomStr);\r",
+							"pm.collectionVariables.set(\"phone\",\"9999999999999\");\r",
+							"pm.collectionVariables.set(\"userStatus\",0);\r",
+							"\r",
+							"console.log(randomNum);\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Check status code\r",
+							"pm.test(\"Check status code for create user\",function(){\r",
+							"    pm.expect(pm.response.code).to.be.eql(200);\r",
+							"});\r",
+							"\r",
+							"// Check status message\r",
+							"pm.test(\"Check status message for create user\",function(){\r",
+							"    pm.expect(pm.response.status).to.be.eql(\"OK\");\r",
+							"});\r",
+							"\r",
+							"// Check status time\r",
+							"pm.test(\"Check status time for create user\",function(){\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});\r",
+							"\r",
+							"//Check Responce body\r",
+							"pm.test(\"Verify the Responce body for Create user\", function () {\r",
+							"    pm.expect(pm.response.json().code).to.eql(200);\r",
+							"    pm.expect(pm.response.json().type).to.eql(\"unknown\");\r",
+							"});\r",
+							"\r",
+							"//Headers content type\r",
+							"pm.test(\"Verify the Headers for Create user\", function () {\r",
+							"    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json');\r",
+							"    pm.expect(pm.response.headers.get('Server')).to.eql('Jetty(9.2.9.v20150224)');    \r",
+							"});\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"id\": {{id}},\r\n  \"username\": \"{{username}}\",\r\n  \"firstName\": \"{{firstName}}\",\r\n  \"lastName\": \"{{lastName}}\",\r\n  \"email\": \"{{email}}\",\r\n  \"password\": \"{{password}}\",\r\n  \"phone\": \"{{phone}}\",\r\n  \"userStatus\": {{userStatus}}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://petstore.swagger.io/v2/user",
+					"protocol": "https",
+					"host": [
+						"petstore",
+						"swagger",
+						"io"
+					],
+					"path": [
+						"v2",
+						"user"
+					]
+				},
+				"description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://petstore.swagger.io/v2/user' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"id\": 0,\r\n  \"username\": \"Roshan\",\r\n  \"firstName\": \"Roshan\",\r\n  \"lastName\": \"Katkar\",\r\n  \"email\": \"sample@gmail.com\",\r\n  \"password\": \"Roshan123\",\r\n  \"phone\": \"9090909090\",\r\n  \"userStatus\": 0\r\n}'"
+			},
+			"response": []
+		},
+		{
+			"name": "200 Get user by name",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Check status code\r",
+							"pm.test(\"Check status code for create user\",function(){\r",
+							"    pm.expect(pm.response.code).to.be.eql(200);\r",
+							"});\r",
+							"\r",
+							"// Check status message\r",
+							"pm.test(\"Check status message for create user\",function(){\r",
+							"    pm.expect(pm.response.status).to.be.eql(\"OK\");\r",
+							"});\r",
+							"\r",
+							"// Check status time\r",
+							"pm.test(\"Check status time for create user\",function(){\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});\r",
+							"\r",
+							"// ✅ Check Response Body Fields\r",
+							"pm.test(\"Check the value of JSON fields\", function () {\r",
+							"    let jsonData = pm.response.json(); // safer modern parsing\r",
+							"\r",
+							"    // Get expected values from environment or collection variables\r",
+							"    let expectedId = parseInt(pm.environment.get(\"id\")); // convert to number if needed\r",
+							"    let expectedUsername = pm.collectionVariables.get(\"username\");\r",
+							"    let expectedFirstName = pm.collectionVariables.get(\"firstName\");\r",
+							"    let expectedLastName = pm.collectionVariables.get(\"lastName\");\r",
+							"    let expectedEmail = pm.collectionVariables.get(\"email\");\r",
+							"    let expectedPassword = pm.collectionVariables.get(\"password\");\r",
+							"    let expectedPhone = pm.collectionVariables.get(\"phone\");\r",
+							"    let expectedUserStatus = parseInt(pm.collectionVariables.get(\"userStatus\")); // numeric field\r",
+							"\r",
+							"    // Compare each field\r",
+							"    pm.expect(jsonData.id).to.eql(expectedId);\r",
+							"    pm.expect(jsonData.username).to.eql(expectedUsername);\r",
+							"    pm.expect(jsonData.firstName).to.eql(expectedFirstName);\r",
+							"    pm.expect(jsonData.lastName).to.eql(expectedLastName);\r",
+							"    pm.expect(jsonData.email).to.eql(expectedEmail);\r",
+							"    pm.expect(jsonData.password).to.eql(expectedPassword);\r",
+							"    pm.expect(jsonData.phone).to.eql(expectedPhone);\r",
+							"    pm.expect(jsonData.userStatus).to.eql(expectedUserStatus);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"//Headers content type\r",
+							"pm.test(\"Verify the Headers for Create user\", function () {\r",
+							"    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json');\r",
+							"    pm.expect(pm.response.headers.get('Server')).to.eql('Jetty(9.2.9.v20150224)');    \r",
+							"});\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "https://petstore.swagger.io/v2/user/{{firstName}}",
+					"protocol": "https",
+					"host": [
+						"petstore",
+						"swagger",
+						"io"
+					],
+					"path": [
+						"v2",
+						"user",
+						"{{firstName}}"
+					]
+				},
+				"description": "Generated from cURL: curl -X 'GET' \\\r\n  'https://petstore.swagger.io/v2/user/Roshan' \\\r\n  -H 'accept: application/json'"
+			},
+			"response": []
+		},
+		{
+			"name": "200 Update user",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"// To generate random String\r",
+							"var randomStr = \"Roshan\"+Math.random().toString(36).substring(2);\r",
+							"// Upadte the email and phone number\r",
+							"pm.collectionVariables.set(\"email\",randomStr+\"@gmail.com\");\r",
+							"pm.collectionVariables.set(\"phone\",\"2222222222\");\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Check status code\r",
+							"pm.test(\"Check status code for create user\",function(){\r",
+							"    pm.expect(pm.response.code).to.be.eql(200);\r",
+							"});\r",
+							"\r",
+							"// Check status message\r",
+							"pm.test(\"Check status message for create user\",function(){\r",
+							"    pm.expect(pm.response.status).to.be.eql(\"OK\");\r",
+							"});\r",
+							"\r",
+							"// Check status time\r",
+							"pm.test(\"Check status time for create user\",function(){\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});\r",
+							"\r",
+							"// //Check Responce body\r",
+							"// pm.test(\"Verify the Responce body for Create user\", function () {\r",
+							"//     pm.expect(pm.response.json().code).to.eql(200);\r",
+							"//     pm.expect(pm.response.json().type).to.eql(\"unknown\");\r",
+							"// });\r",
+							"\r",
+							"//Headers content type\r",
+							"pm.test(\"Verify the Headers for Create user\", function () {\r",
+							"    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json');\r",
+							"    pm.expect(pm.response.headers.get('Server')).to.eql('Jetty(9.2.9.v20150224)');    \r",
+							"});\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"id\": 0,\r\n  \"username\": \"string\",\r\n  \"firstName\": \"string\",\r\n  \"lastName\": \"string\",\r\n  \"email\": \"string\",\r\n  \"password\": \"string\",\r\n  \"phone\": \"string\",\r\n  \"userStatus\": 0\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://petstore.swagger.io/v2/user/{{firstName}}",
+					"protocol": "https",
+					"host": [
+						"petstore",
+						"swagger",
+						"io"
+					],
+					"path": [
+						"v2",
+						"user",
+						"{{firstName}}"
+					]
+				},
+				"description": "Generated from cURL: curl -X 'PUT' \\\r\n  'https://petstore.swagger.io/v2/user/Roshan' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"id\": 0,\r\n  \"username\": \"string\",\r\n  \"firstName\": \"string\",\r\n  \"lastName\": \"string\",\r\n  \"email\": \"string\",\r\n  \"password\": \"string\",\r\n  \"phone\": \"string\",\r\n  \"userStatus\": 0\r\n}'"
+			},
+			"response": []
+		},
+		{
+			"name": "200 Delete user",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Check status code\r",
+							"pm.test(\"Check status code for create user\",function(){\r",
+							"    pm.expect(pm.response.code).to.be.eql(200);\r",
+							"});\r",
+							"\r",
+							"// Check status message\r",
+							"pm.test(\"Check status message for create user\",function(){\r",
+							"    pm.expect(pm.response.status).to.be.eql(\"OK\");\r",
+							"});\r",
+							"\r",
+							"// Check status time\r",
+							"pm.test(\"Check status time for create user\",function(){\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"// Unset the variable \r",
+							"pm.environment.unset(\"id\");\r",
+							"pm.collectionVariables.unset(\"username\");\r",
+							"pm.collectionVariables.unset(\"firstName\");\r",
+							"pm.collectionVariables.unset(\"lastName\");\r",
+							"pm.collectionVariables.unset(\"email\");\r",
+							"pm.collectionVariables.unset(\"password\");\r",
+							"pm.collectionVariables.unset(\"phone\");\r",
+							"pm.collectionVariables.unset(\"userStatus\");\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "https://petstore.swagger.io/v2/user/{{firstName}}",
+					"protocol": "https",
+					"host": [
+						"petstore",
+						"swagger",
+						"io"
+					],
+					"path": [
+						"v2",
+						"user",
+						"{{firstName}}"
+					]
+				},
+				"description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'https://petstore.swagger.io/v2/user/Roshan' \\\r\n  -H 'accept: application/json'"
+			},
+			"response": []
+		}
+	]
+}
